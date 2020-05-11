@@ -1,0 +1,157 @@
+These instructions document the process to set up a development environment 
+for running a dark decoy station. The same steps can be used to set up a
+new production environment as well. 
+
+This setup was done on a local router so the ip addresses used are from rfc 1918.
+
+## ON ROUTER (openwrt): 
+
+Install some non standard openwrt packages that we are going to need 
+
+```
+opkg update
+opkg install iptables-mod-tee
+opkg install ip-full
+
+    # for debugging not absolutely necessary
+opkg install tcpdump 
+```
+
+Add new interface for subnet 10.0.1.1/24 with the router at 10.0.1.1
+
+```
+ip add 10.0.1.1/24 dev br-lan
+```
+
+Add static ARP route (the server has 2 ethernet connections) connecting address and MAC.
+This used `... neigh replace...` as the address on the router had been co-opted the by 
+another interface on the server (acting as a proxy). If the ARP route hasn't been 
+incorrectly assigned to another interface you would use `... neigh add ...`.
+
+```sh
+ip neigh replace 10.0.1.2 lladdr 68:05:ca:17:c4:96 nud permanent dev br-lan
+# ip neigh add 10.0.1.2 lladdr 68:05:ca:17:c4:96 nud permanent dev br-lan
+```
+
+Port mirror traffic to the tap (server) by adding to file `/etc/firewall.user`
+
+```sh
+iptables -t mangle -A PREROUTING 1 -d 192.168.1.0/24 -j TEE --gw 10.0.1.2
+iptables -t mangle -A POSTROUTING 1 -s 192.168.1.0/24 -j TEE --gw 10.0.1.2 
+```
+
+Reload the firewall config to apply the routing rules:
+
+```sh
+/etc/init.d/firewall reload
+    # or
+# service firewall restart
+```
+
+## ON SERVER:
+
+
+You should now see traffic on the interface that was designated to be the TAP.
+test with
+
+```sh
+sudo tcpdump -i enp2s0  host 52.44.73.6
+```
+
+#### Once Per machine
+
+Add static address for interfaceso that ubuntu never sends DHCP requests for tap interface 
+by appending the following to `/etc/network/interfaces`
+
+```sh
+auto enp2s0
+iface enp2s0 inet static
+  address 10.0.1.2
+  netmask 255.255.255.0
+```
+
+Restart the networking service 
+
+```sh
+sudo service networking reload
+```
+
+Note: if adding routing rules gives and error about non-existent table you need to add the custom routing table using . Add custom ip routing table 
+
+```sh
+echo "200 custom" >> /etc/iproute2/rt_tables
+
+```
+
+#### Once Per reboot
+
+
+Set the global `rp_filter` to allow packets with falsified ip addresses to pass through
+
+```sh
+sysctl -w net.ipv4.conf.all.rp_filter=0
+```
+
+Set up the internal tunnels to route packets from rust process_packet to the golang application.
+Do this for each tunnel being created (one per core being used).
+
+```
+    # create tun0 interface
+ip tuntap del mode tun tun0
+ip tuntap add mode tun tun0
+ip rule add iif tun0 lookup custom
+ip route add local 0.0.0.0/0 dev tun0 table custom
+
+    # rp_filter 
+sysctl -w net.ipv4.conf.tun0.rp_filter=0
+
+    #iptables DNAT routing for packets on the tunX interface
+iptables -t nat -I PREROUTING 1 -p tcp -i tun0 -j DNAT --to 10.0.1.2:41245
+iptables -I INPUT 1 -i tun0 -j ACCEPT
+```
+
+### Troubleshooting:
+
+List iptables rules for inspection
+
+```sh
+#list rules for specific table
+iptables --table nat --list
+
+#shortens to
+iptables -t nat -L
+
+# [-v] verbose output (all fields) with [-n] numeric usage information
+iptables -t nat -v -n -L
+
+# clear all counters for iptables rules
+iptables -Z
+
+# clear counters for specific table
+iptables -t nat -Z
+
+# Clear counters for specific chain within table 
+iptables -t nat -Z PREROUTING 
+
+# Clear counters for specific rule
+iptables -t nat -Z PREROUTING 1
+```
+
+
+List rules added to ip
+
+```sh
+ip rule list
+```
+
+list routing information relevant to tuns
+
+```sh
+ip route show table all | grep tun
+```
+
+Delete all tun0 rules in the ip rule list based on interface (iif) name. If you run the singular version it only deletes one rule. 
+
+```sh
+while sudo ip rule delete iif tun0 2>/dev/null; do true; done 
+```
