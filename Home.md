@@ -1,6 +1,6 @@
-# Dark Decoy Project
+# Conjure Wiki
 
-Welcome to dark decoys project wiki. Before beginning know that there exist issues documenting problems and speedbumps with previous station standups. If you encounter a new problem please document it in an issue, and link it here. 
+Welcome to conjure wiki. Before beginning know that there exist issues documenting problems and speedbumps with previous station standups. If you encounter a new problem please document it in an issue, and link it here. 
 
 * #43
 
