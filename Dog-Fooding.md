@@ -83,11 +83,12 @@ This does not test the integration with Psiphon but it might be useful for debug
 ```sh
 # start the proxy
 chmod +x cli-{linux, osx}
-./cli-{linux, osx} -target-address="<destination:port>" -debug
+./cli-{linux, osx} -connect-addr="<destination:port>" -debug
 
 # Connect locally to browse to <destination:port>
 openssl s_client -connect 127.0.0.1:10500
 
 # alternatively open a proxy connection over conjure to <destination:port>
+#  - make sure the `connect-addr` is a server that you have ssh access to
 ssh -D 1080 -q -C -N user@127.0.0.1 -p 10500
 ```
