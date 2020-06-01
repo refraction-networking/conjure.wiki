@@ -19,6 +19,22 @@ Your tun interface is broken, likely the ip rules were set incorrectly. Tear dow
 
 ---
 
+**Problem:**
+Registrations are happening, and connections are making to through to the application, but
+we are getting `0` bytes down from the psiphon server.
+
+**Solution:**
+make sure that the PROXY header is being added to the traffic. 
+
+---
+**Problem:**
+the detector sees registrations and connections, but the application only sees registrations.
+
+**Solution:**
+make sure the Tuns are set up correctly, worst case tear them down and run `on_reboot.sh` again
+
+---
+
 ## Registration Problems
 
 **Problem:**
@@ -26,3 +42,4 @@ No registrations are happening, but `process_packets` is seeing packets from the
 
 **Solution:**
 Generate new keys (see `Configuration#generating keys` in the wiki)
+
