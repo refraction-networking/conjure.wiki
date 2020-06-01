@@ -79,6 +79,8 @@ Use the Psiphon Conjure config linked at the top to test the application.
 curl -x 127.0.0.1:8080 https://refraction.network/
 ```
 
+**NOTE:**: The ConsoleClient caches ClientConf in `ca.psiphon.PsiphonTunnel.tunnel-core/tapdance/tapdance/ClientConf` which can end up stale if the clientconf changes over builds. The ClientConf can just be replaced. Alternatively you can remove the entire `ca.psiphon.PsiphonTunnel.tunnel-core/` directory and it will pull the ClientConf from `embedded_config.go`. Also the data-store in this directory can become stale and you will end up using psiphon servers that are no longer active. Deleting the `ca.psiphon.PsiphonTunnel.tunnel-core/` directory will cause the ConsoleClient to pull the updated data-store. 
+
 Configure Browser to use the proxy (http-proxy or SOCKSv5)
 
 **SOCKSv5: 127.0.0.1:1080**
