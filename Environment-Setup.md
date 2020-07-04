@@ -20,7 +20,7 @@ opkg install tcpdump
 Add new interface for subnet 10.0.1.1/24 with the router at 10.0.1.1
 
 ```
-ip add 10.0.1.1/24 dev br-lan
+ip adds add 10.0.1.1/24 dev br-lan
 ```
 
 Add static ARP route (the server has 2 ethernet connections) connecting address and MAC.
