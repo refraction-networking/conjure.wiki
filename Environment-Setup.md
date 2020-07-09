@@ -4,6 +4,8 @@ new production environment as well.
 
 This setup was done on a local router so the ip addresses used are from rfc 1918.
 
+See the image in this repo `paper/figures/dev_env.png` for a basic layout of this guide
+
 ## ON ROUTER (openwrt): 
 
 Install some non standard openwrt packages that we are going to need 
@@ -33,7 +35,10 @@ ip neigh replace 10.0.1.2 lladdr 68:05:ca:17:c4:96 nud permanent dev br-lan
 # ip neigh add 10.0.1.2 lladdr 68:05:ca:17:c4:96 nud permanent dev br-lan
 ```
 
-Port mirror traffic to the tap (server) by adding to file `/etc/firewall.user`
+**NOTE:** IF YOU MESS UP THE MAC ADDRESS IN THE STATIC ARP RECORD TRAFFIC WILL GO TO
+WHATEVER MAC YOU PUT IN. STATIC ADDRESSING ON DEVICES DOES NOT MATTER.
+
+Next port mirror traffic to the tap (server) by adding to file `/etc/firewall.user`
 
 ```sh
 iptables -t mangle -A PREROUTING 1 -d 192.168.1.0/24 -j TEE --gw 10.0.1.2
