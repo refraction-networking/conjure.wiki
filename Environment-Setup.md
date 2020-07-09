@@ -93,7 +93,8 @@ sysctl -w net.ipv4.conf.all.rp_filter=0
 ```
 
 Set up the internal tunnels to route packets from rust process_packet to the golang application.
-Do this for each tunnel being created (one per core being used).
+Do this for each tunnel being created (one per core being used). Note that the IPtables rules
+need to point to the interface NOT BEING USED AS A TAP.
 
 ```
     # create tun0 interface
@@ -106,7 +107,7 @@ ip route add local 0.0.0.0/0 dev tun0 table custom
 sysctl -w net.ipv4.conf.tun0.rp_filter=0
 
     #iptables DNAT routing for packets on the tunX interface
-iptables -t nat -I PREROUTING 1 -p tcp -i tun0 -j DNAT --to 10.0.1.2:41245
+iptables -t nat -I PREROUTING 1 -p tcp -i tun0 -j DNAT --to 192.168.1.101:41245
 iptables -I INPUT 1 -i tun0 -j ACCEPT
 ```
 
