@@ -45,6 +45,29 @@ iptables -t mangle -A PREROUTING 1 -d 192.168.1.0/24 -j TEE --gw 10.0.1.2
 iptables -t mangle -A POSTROUTING 1 -s 192.168.1.0/24 -j TEE --gw 10.0.1.2 
 ```
 
+Additionally, newer versions of OpenWRT contain a rule that drops packets with WAN destinations that don't have an established conntrack entry from the WAN interface; this is problematic if the client is on the local network. This may manifest itself in the station receiving the initial SYN packet from the client, but not the subsequent ACK. This can be disabled by inserting the following into `/etc/config/firewall` under the zone beginning with `option name 'wan'`:
+
+```
+option masq_allow_invalid '1'
+```
+
+The full WAN zone may look something like this:
+
+```
+config zone
+        option name 'wan'
+        list network 'wan'
+        list network 'wan6'
+        option output 'ACCEPT'
+        option masq '1'
+        option mtu_fix '1'
+        option input 'REJECT'
+        option forward 'REJECT'
+        option masq_allow_invalid '1'
+```
+
+This option can also be enabled in the WebUI on OpenWRT 19.07+ via Network > Firewall > Zones > WAN Zone > Edit > Conntrack Settings > "Allow "invalid" traffic".
+
 Reload the firewall config to apply the routing rules:
 
 ```sh
