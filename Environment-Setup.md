@@ -139,6 +139,47 @@ iptables -t nat -I PREROUTING 1 -p tcp -i tun0 -j DNAT --to 192.168.1.101:41245
 iptables -I INPUT 1 -i tun0 -j ACCEPT
 ```
 
+##### Peer-to-Peer Transports
+
+To support the "peer-to-peer" transport model, in which the station directly connects to a listening client, we need to do a bit of extra work in the firewalls. Because the sockets are bound to phantom (non-local) addresses, we need to force inbound traffic on the tap interface to be accepted—the first thing we need to do is set `rp_filter` to loose (`2`) on our tap interface. Although we set `rp_filter=0` on all above, the kernel chooses the higher value of `all` and the specific interface, which means we need to manually set it on the tap interface as well. Don't worry—we'll introduce a rule later to drop all unwanted traffic **after** we check it for the traffic we're looking for.
+
+```
+sysctl -w net.ipv4.conf.<tap interface>.rp_filter=2
+```
+
+Next, we'll set up a custom chain in the `mangle` table, which will allow us to easily perform multiple actions on packets.
+
+```
+iptables -t mangle -N conjure-p2p-inbound
+```
+
+Every packet that hits this chain will be marked for routing purposes later, and will be accepted:
+
+```
+iptables -t mangle -A conjure-p2p-inbound -j MARK --set-mark 1
+iptables -t mangle -A conjure-p2p-inbound -j ACCEPT
+```
+
+Next, we'll check packets on our tap interface at the `mangle` table's `PREROUTING` chain for being associated with a transparent (spoofed source) socket, which will redirect to our custom chain.
+
+```
+iptables -t mangle -I PREROUTING -i <tap interface> -m socket --transparent -j conjure-p2p-inbound
+```
+
+Although we set `rp_filter` to loose, we don't want to keep all of its effects—we only want to allow traffic that we're expecting, and any other traffic should still be dropped as though `rp_filter` was set to strict mode. To do this, we can insert another rule **after** the above rule (notice the index `2` on `-I`) to drop any packets on the tap interface that don't pass `rp_filter`.
+
+```
+iptables -t mangle -I PREROUTING 2 -i <tap interface> -m rpfilter --invert -j DROP
+```
+
+Finally, we'll use the mark on the packets to force them into our `custom` route table set up above, which interprets `0.0.0.0/0` (any address) as a local address, allowing ingest into our application.
+
+```
+ip rule add fwmark 1 lookup custom
+```
+
+That's it! Now any socket with the `IP_TRANSPARENT` socket option should be able to bind a phantom address and hold a conversation with a client over the internet.
+
 ### Troubleshooting:
 
 List iptables rules for inspection
