@@ -1,5 +1,5 @@
 These instructions document the process to set up a development environment 
-for running a dark decoy station. The same steps can be used to set up a
+for running a Conjure station. The same steps can be used to set up a
 new production environment as well. 
 
 This setup was done on a local router so the ip addresses used are from rfc 1918.
