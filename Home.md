@@ -11,12 +11,12 @@
   * [Tagging & Signalling](https://github.com/refraction-networking/conjure/wiki/Registration-Tagging-and-Signaling)
   * [Adding a Registrar](https://github.com/refraction-networking/conjure/wiki/Adding-New-Registration-Sources)
 * [Transports](https://github.com/refraction-networking/conjure/wiki/Transports)
+  * [Adding a Transport](https://github.com/refraction-networking/conjure/wiki/Adding-New-Transports)
 * [Development Workflow](https://github.com/refraction-networking/conjure/wiki/Development-Workflow)
   * [OpenWRT station](https://github.com/refraction-networking/conjure/wiki/Environment-Setup)
   * [Mininet](https://github.com/refraction-networking/conjure/wiki/Mininet)
   * [Raspberry PI](https://github.com/refraction-networking/conjure/wiki/Raspberry-Pi)
 * [Troubleshooting](https://github.com/refraction-networking/conjure/wiki/Troubleshooting.md)
-* [FAQ](https://github.com/refraction-networking/conjure/wiki/FAQ)
 
 Conjure is a growing research project so speedbumps and issues will occur. If you encounter a new problem please document it in an issue! Currently [Issue #43](https://github.com/refraction-networking/conjure/issues/43) tracks a number of solved persistent issues in the station standup process.
 
