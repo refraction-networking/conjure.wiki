@@ -1,7 +1,9 @@
 * [Home](https://github.com/refraction-networking/conjure/wiki)
 * [Installation](https://github.com/refraction-networking/conjure/wiki/Installation)
-  * [Configuration]()
+  * [Configuration](https://github.com/refraction-networking/conjure/wiki/Configuration)
   * [PF_Ring](https://github.com/refraction-networking/conjure/wiki/PF_RING)
+  * [Multiple Stations]()
+  * [Registration API]()
 * [Registration](https://github.com/refraction-networking/conjure/wiki/Registration)
   * [Decoy Registrar Handshake](https://github.com/refraction-networking/conjure/wiki/Handshake)
   * [Tagging & Signalling](https://github.com/refraction-networking/conjure/wiki/Registration-Tagging-and-Signaling)
@@ -13,3 +15,4 @@
   * [Raspberry PI]()
 * [Troubleshooting](https://github.com/refraction-networking/conjure/wiki/Troubleshooting.md)
 * [FAQ](https://github.com/refraction-networking/conjure/wiki/FAQ)
+
