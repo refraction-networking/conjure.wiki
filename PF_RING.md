@@ -48,6 +48,13 @@ sudo make install
 
 #### 5. Run Zero Copy Load Balancer
 
+##### Using Systemd
+
+A `zbalance.service` systemd service file can be found in `sysconfig` which relies on the configurations in `sysconfig/conjure.conf` to run the zbalance_ipc process. 
+
+1. Install the service file:  
+
+##### Manually
 Start the ZC load balancer establishing cluster and queues to interface with.
 
 See the [docs](https://www.ntop.org/guides/pf_ring/rss.html?highlight=zbalance_ipc#zc-load-balancing-zbalance-ipc)
