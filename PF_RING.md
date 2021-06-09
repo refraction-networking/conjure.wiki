@@ -1,4 +1,4 @@
-
+## Install PF_Ring from Source
 
 #### 1. Install the PF_RING kernel Module
 
@@ -79,3 +79,44 @@ sudo ./zbalance_ipc -i zc:eth1,zc:eth0 -n 2 -c 10 -g 1 -m 1
 See [PF_RING Documentation](https://www.ntop.org/guides/pf_ring) for the latest
 information on how to run PF_RING ZC correctly.
 
+
+## Modifying or Removing PF_Ring
+
+To completely remove the PF_Ring package and all kernel modules you can use a script provided by ntop. See [the ntop help page](https://www.ntop.org/support/faq/how-can-i-uninstall-all-the-ntop-packages/) for more details.
+
+#### Modifying PF_ring Version
+
+To update the version of PF_Ring in use the kernel module(s) associated with the old version will need to be removed before the new ones can be installed. This includes interface modules installed in step 3. above, kernel modules installed in step 1. and any programs running that depend on those kernel modules. The kernel modules must be removed in order of dependency as you cannot remove kernel modules that have other modules depending on and you cannot remove kernel modules in use by a process. 
+
+1. Stop zbalance_ipc or whatever ingest channel uses pf_ring
+```sh
+sudo systemctl stop zbalance
+```
+
+2. Stop any other pf_ring programs that might be using the kernel modules.
+```sh
+sudo systemctl stop nprobe
+
+# a full list of programs that might be in use based on the ntop uninstall script
+# cento e1000e-zc-dkms fm10k-zc-dkms i40e-zc-dkms ice-zc-dkms igb-zc-dkms ixgbevf-zc-dkms ixgbe-zc-dkms n2disk n2n nbox ndpi ndpi-dev nedge nprobe nprobe-agent nprobe-dev nprobes nscrub ntopng ntopng-data pfring pfring-dkms pfring-drivers-zc-dkms
+```
+
+3. Remove the interface drivers installed in step 3 (e1000e in this example but depends on your devices)
+```sh
+sudo rmmod e1000e
+```
+
+4. Ensure the pf_ring kernel module has no nothing else depending on it before removing it.
+```sh
+# if this is run as root and dependencies still exist this may give hints towards the driver or process dependencies. 
+> sudo lsmod | grep pf_ring
+pf_ring               729088  16 e1000e
+
+
+# once there are no more dependencies you can remove the pf_ring kernel module.
+> sudo lsmod | grep pf_ring
+pf_ring               729088  0
+> sudo rmmod pf_ring 
+```
+
+Now you are free to install new versions of the kernel module. 
