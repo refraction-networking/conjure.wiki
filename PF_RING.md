@@ -1,6 +1,6 @@
 ## Install PF_Ring from Source
 
-#### 1. Install the PF_RING kernel Module
+### 1. Install the PF_RING kernel Module
 
 ```sh
 cd PF_RING/kernel
@@ -8,7 +8,7 @@ make
 sudo make install
 ```
 
-#### 2. Run PF_RING
+### 2. Run PF_RING
 
 See the [docs](https://www.ntop.org/guides/pf_ring/get_started/git_installation.html#running-pf-ring)
 for more options.
@@ -21,7 +21,7 @@ sudo insmod pf_ring.ko min_num_slots=65536
 **min_num_slots**
     Minimum number of packets the kernel module should be able to enqueue (default – 4096).
 
-#### 3. Compile and run Zero Copy (ZC) drivers
+### 3. Compile and run Zero Copy (ZC) drivers
 
 ```sh
 # Determine the driver family
@@ -35,7 +35,7 @@ cd e1000e/e1000e-*-zc/src
 sudo ./load_driver.sh
 ```
 
-#### 4. Compile libpcap and libpfring 
+### 4. Compile libpcap and libpfring 
 
 ```sh
 cd PF_RING/userland/lib
@@ -46,15 +46,52 @@ cd ../libpcap
 sudo make install
 ```
 
-#### 5. Run Zero Copy Load Balancer
+### 5. Make the zero copy load balancer `zbalance_ipc`
 
-##### Using Systemd
+```sh
+cd PF_RING/userland/examples_zc/
+make zbalance_ipc
+``` 
+
+## Run Zero Copy Load Balancer
+
+### Using Systemd
 
 A `zbalance.service` systemd service file can be found in `sysconfig` which relies on the configurations in `sysconfig/conjure.conf` to run the zbalance_ipc process. 
 
 1. Install the service file:  
 
-##### Manually
+```sh
+sudo cp <path_to_conjure>/conjure/sysconfig/zbalance.service /etc/systemd/system/
+sudo systemctl enable zbalance
+```
+
+2. Configure the parameters
+```
+# numerical core on which to run zbalance 
+ZBALANCE_CORE=1
+
+# How to balance packets across queues
+ZBALANCE_HASH_MODE=1
+
+# The Zbalance_ipc cluster id that conjure will connect to 
+CJ_CLUSTER_ID=97
+
+# number of cores to launch detector threads on
+CJ_CORECOUNT=6
+
+# Interfaces on which to capture packets (pf_ring will take over the interface)
+CJ_IFACE="enp2sf0,en2sf1"
+```
+
+3. start the systemd process
+
+```sh
+sudo systemctl start zbalance
+```
+
+### Manually
+
 Start the ZC load balancer establishing cluster and queues to interface with.
 
 See the [docs](https://www.ntop.org/guides/pf_ring/rss.html?highlight=zbalance_ipc#zc-load-balancing-zbalance-ipc)
