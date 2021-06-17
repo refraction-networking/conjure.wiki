@@ -9,7 +9,7 @@ Add the Ntop Apt repository
 ```sh 
 apt-get install -y -q software-properties-common wget
 add-apt-repository universe
-wget https://packages.ntop.org/apt-stable/20.04/all/apt-ntop-stable.deb
+wget https://packages.ntop.org/apt-stable/$(lsb_release -sr)/all/apt-ntop-stable.deb
 apt install ./apt-ntop-stable.deb
 ```
 
