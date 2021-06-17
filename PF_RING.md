@@ -1,6 +1,54 @@
-## Install PF_Ring from Source
+## Install PF_Ring
 
-### 1. Install the PF_RING kernel Module
+### From Packages
+
+For latest instructions see the [Ntop install directions](https://www.ntop.org/guides/pf_ring/get_started/packages_installation.html).
+
+Add the Ntop Apt repository
+
+```sh 
+apt-get install -y -q software-properties-common wget
+add-apt-repository universe
+wget https://packages.ntop.org/apt-stable/20.04/all/apt-ntop-stable.deb
+apt install ./apt-ntop-stable.deb
+```
+
+Install the PF_Ring packages
+
+```sh 
+apt-get update
+apt-get install -y -q pfring
+```
+
+List the interfaces and check the driver model
+
+```sh
+pf_ringcfg --list-interfaces
+Name: em1                  Driver: igb        [Supported by ZC]
+Name: p1p2                 Driver: ixgbe      [Supported by ZC]
+Name: p1p1                 Driver: ixgbe      [Supported by ZC]
+Name: em2                  Driver: e1000e     [Supported by ZC]
+```
+
+Configure and load the driver specifying the driver model and (optionally) the number of RSS queues per interface:
+
+```sh
+pf_ringcfg --configure-driver e100e --rss-queues 1
+```
+
+Check that the driver has been successfully loaded by looking for ‘Running ZC’:
+
+```sh
+pf_ringcfg --list-interfaces
+Name: em1                  Driver: igb        [Supported by ZC]
+Name: p1p2                 Driver: ixgbe      [Supported by ZC]
+Name: p1p1                 Driver: ixgbe      [Supported by ZC]
+Name: em2                  Driver: e1000e     [Running ZC]
+```
+
+### From Source
+
+#### 1. Install the PF_RING kernel Module
 
 ```sh
 cd PF_RING/kernel
@@ -8,7 +56,7 @@ make
 sudo make install
 ```
 
-### 2. Run PF_RING
+#### 2. Insert the kernel module
 
 See the [docs](https://www.ntop.org/guides/pf_ring/get_started/git_installation.html#running-pf-ring)
 for more options.
@@ -21,7 +69,7 @@ sudo insmod pf_ring.ko min_num_slots=65536
 **min_num_slots**
     Minimum number of packets the kernel module should be able to enqueue (default – 4096).
 
-### 3. Compile and run Zero Copy (ZC) drivers
+#### 3. Compile and run Zero Copy (ZC) drivers
 
 ```sh
 # Determine the driver family
@@ -35,7 +83,7 @@ cd e1000e/e1000e-*-zc/src
 sudo ./load_driver.sh
 ```
 
-### 4. Compile libpcap and libpfring 
+#### 4. Compile libpcap and libpfring 
 
 ```sh
 cd PF_RING/userland/lib
@@ -46,7 +94,7 @@ cd ../libpcap
 sudo make install
 ```
 
-### 5. Make the zero copy load balancer `zbalance_ipc`
+#### 5. Make the zero copy load balancer `zbalance_ipc`
 
 ```sh
 cd PF_RING/userland/examples_zc/
