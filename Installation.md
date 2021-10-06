@@ -8,7 +8,7 @@ This page walks through the requirements for deploying a production Conjure stat
 ### Install dependencies
 
 ```sh
-sudo apt install libzmq3-dev redis-server libgmp3-dev pkg-config
+sudo apt install libzmq3-dev redis-server libgmp3-dev pkg-config libssl-dev
 ```
 
 ### Install PF_RING
