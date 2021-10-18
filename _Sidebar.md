@@ -14,7 +14,7 @@
 * [IPv4 / IPv6](https://github.com/refraction-networking/conjure/wiki/IPv4---IPv6)
 * [Development Workflow](https://github.com/refraction-networking/conjure/wiki/Development-Workflow)
   * [OpenWRT station](https://github.com/refraction-networking/conjure/wiki/Environment-Setup)
-  * [Mininet](https://github.com/refraction-networking/conjure/wiki/Mininet)
+  * [GNS3 Simulation](https://github.com/refraction-networking/conjure/wiki/GNS3-Simulation)
   * [Raspberry PI](https://github.com/refraction-networking/conjure/wiki/Raspberry-Pi)
 * [Troubleshooting](https://github.com/refraction-networking/conjure/wiki/Troubleshooting.md)
 * [FAQ](https://github.com/refraction-networking/conjure/wiki/FAQ)
