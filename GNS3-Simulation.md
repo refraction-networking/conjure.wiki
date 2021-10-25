@@ -41,6 +41,7 @@ However, in order to run a conjure station we require an interface capable of li
 We are now ready to run a small example GNS3 setup like "[Your First GNS3 Topology](https://docs.gns3.com/docs/getting-started/your-first-gns3-topology/)".
 
 ## Conjure Tap Topology
+![Simple Simulation Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.1.png)
 
 Configure the GNS3 Network topology as follows for a simple tap configuration (that doesn't require any knowledge of Cisco IOS).
 ### Environment Prep
