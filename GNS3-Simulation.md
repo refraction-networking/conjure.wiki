@@ -81,6 +81,8 @@ When a NAT appliance is included in a GNS3 topology hosts can rely on DHCP or st
 
 Configure the GNS3 Network topology as follows for a simple tap configuration (that doesn't require any knowledge of Cisco IOS).
 
+![Simple GNS3 Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_layout_v.0.0.2.png)
+
 Rough steps:
 
 - Link an Ubuntu 20.04 VM for the station.
@@ -92,9 +94,25 @@ Rough steps:
 
 ![Simple GNS3 Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.2.png)
 
-### Environment Prep
-![Simple GNS3 Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_layout_v.0.0.2.png)
+### Environment
 
+The base for our Conjure station will be an `Ubuntu 20.04 server` running in the Virtualization platform.
+1. Download an [ubuntu iso image](https://ubuntu.com/download/server).
+2. Add a new VM to VMware using the image.
+3. Add the VM as an appliance in GNS3 in `Edit-> Preferences->VMware->VMware VMs`.
+
+    - Click `New` -> Run this VM on my local computer -> Select VM -> Finish
+4. Configure Network for VM
+    - Go to `Edit-> Preferences->VMware->VMware VMs` and select the Station VM
+    - Click `Edit` then select the `Network` tab.
+    - Update to 2 adapters and select `e1000e` as type (gns3 will configure the interface driver for the VM).
+    - Check the box allowing `GNS3 to override non custom adapters`
+    - Save and apply the changes
+
+![Station VM adapter config](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_vm_adapters.png)
+
+5. Connect one interface to a switch and the other to the hub
+6. Configure the interface connected to the switch to acquire an address using DHCP
 
 ### Building a Tap topology using a VM and an Ethernet Hub
 
