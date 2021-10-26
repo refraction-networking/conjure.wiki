@@ -56,6 +56,12 @@ We are now ready to run a small example GNS3 setup like "[Your First GNS3 Topolo
 
 ### Create / Import VMs / Docker images for topology
 
+#### Linking Local Virtual Machines
+
+GNS3 allows local Virtual Machines to be linked from VMware, virtualbox, and qemu. These VMs are controlled by GNS3 through exposed APIs (e.g. VIX for VMware) and can be linked in `Edit-> Preferences->VMware->VMware VMs` by clicking `New`. See the GNS3 [GNS3 wiki page](https://docs.gns3.com/docs/emulators/adding-vmware-vms-to-gns3-topologies) for the full walkthrough.
+
+Unlike linked Docker images, changes will persist across appliance reboots. A local VM like this is ideal for our station as we can configure network interfaces (and drivers) in the GNS3 interface and build / configure the station to persistently come up on boot.
+
 #### Linking Docker images
 
 GNS3 supports docker emulation as an option for running hosts. Docker appliances can be build locally or pulled from a remote repository.
@@ -65,11 +71,11 @@ This is useful for running simple prepackaged services like servers, clients, et
 
 **Note:** [Changes will **NOT** persist](https://docs.gns3.com/docs/emulators/docker-support-in-gns3#persistence) when a docker appliance is rebooted, unless stored in a mounted volume.
 
-#### Linking Local Virtual Machines
+#### Connecting to the internet
 
-GNS3 allows local Virtual Machines to be linked from VMware, virtualbox, and qemu. These VMs are controlled by GNS3 through exposed APIs (e.g. VIX for VMware) and can be linked in `Edit-> Preferences->VMware->VMware VMs` by clicking `New`. See the GNS3 [GNS3 wiki page](https://docs.gns3.com/docs/emulators/adding-vmware-vms-to-gns3-topologies) for the full walkthrough.
+When a NAT appliance is included in a GNS3 topology hosts can rely on DHCP or static addressing configured in the gui to acquire address and connect to the internet. Many appliances expose this configuration `right-click -> edit config`. From here the appliance should be connected once started as the NAT appliance is connected as a bridge interface (or however you configure it) to the host. 
 
-Unlike linked Docker images, changes will persist across appliance reboots. A local VM like this is ideal for our station as we can configure network interfaces (and drivers) in the GNS3 interface and build / configure the station to persistently come up on boot.
+![GNS3 edit config](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_edit_conf.png) 
 
 ## Conjure Tap Topology
 
@@ -82,20 +88,15 @@ Rough steps:
 - Instantiate simple topology with two switches, a hub, and a NAT connection.
 - Connect hub to e1000e station VM interface.
 - Configure all non-tap interfaces to acquire addresses with DHCP.
-- Install docker on station VM and follow [Docker station install directions](https://github.com/refraction-networking/conjure/tree/master/docker) from wiki.
+- Install docker on station VM and follow [Docker station install directions](https://github.com/refraction-networking/conjure/tree/master/docker).
 
 ![Simple GNS3 Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.2.png)
 
 ### Environment Prep
 ![Simple GNS3 Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_layout_v.0.0.2.png)
 
-#### Instantiating and configuring linked appliances
 
-#### Connecting to the internet
-
-### Building a Tap using an Ethernet Hub
-
-#### Configuring Network Connections
+### Building a Tap topology using a VM and an Ethernet Hub
 
 ### Extra GNS3 topology experiments
 
@@ -144,10 +145,28 @@ For GNS3 appliances that support ssh (i.e. the ubuntu 20.04 VM that runs the sta
 1. Enable SSH to the GNS3 VM
 2. Ensure sshd is running on the guest appliance
 3. Determine login credentials for the guest appliance by either:
+
     i. Ensuring password login is enabled
+    
     ii. Copying a public key in to the guest appliance's `.ssh/authorized_hosts` file
+
 4. ssh to the guest appliance using a proxyjump
 5. Add an entry to `.ssh/config`
+    ```ssh-config
+    Host gns3
+       HostName=192.168.112.128
+       User=gns3
+       Port=22
+       IdentityFile=~/.ssh/id_local_ed25519
+
+    Host station1 s1
+       HostName=192.168.122.210
+       User=ubuntu
+       Port=22
+       IdentityFile=~/.ssh/id_local_ed25519
+       ProxyJump=gns3
+
+    ```
 
 ## Full Environment [WIP]
 
