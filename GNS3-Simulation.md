@@ -71,6 +71,12 @@ To add a docker container as a valid appliance go to `Edit->Preferences->Docker-
 
 This is useful for running simple prepackaged services like servers, clients, etc.
 
+In order to run Docker containers in the GNS3 vm you will need to 
+
+1. ssh to the GNS3 VM - on launch the GNS3 vm presents configuration information to ssh to the VM.
+2. Use the `Shell` option to install docker.
+3. (optional) Add an ssh public-key to `~/.ssh/authorized_hosts` for easier login going forward.
+
 **Note:** [Changes will **NOT** persist](https://docs.gns3.com/docs/emulators/docker-support-in-gns3#persistence) when a docker appliance is rebooted, unless stored in a mounted volume.
 
 #### Connecting to the internet
@@ -174,7 +180,7 @@ This can be done in any environment that supports golang - docker environments s
 
 For GNS3 appliances that support ssh (i.e. the ubuntu 20.04 VM that runs the station) the GNS3 VM manages all network connections and packet transfer. Because of this the GNS3 VM can be used as a proxy jump to ssh to any of the appliances in your GNS3 topology.
 
-1. Enable SSH to the GNS3 VM
+1. SSH to the GNS3 VM - on launch the GNS3 vm presents configuration information to ssh to the VM.
 2. Ensure sshd is running on the guest appliance
 3. Determine login credentials for the guest appliance by either:
 
