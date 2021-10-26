@@ -6,6 +6,15 @@
 **Note:** This is just one way to set up the environment - there are likely other - potentially better - ways to accomplish the same goal. This document is a work in progress. Make a PR if you find an improvement to the setup or workflow involving the GNS3 simulation environment.  
 
 ## GNS3 Overview & installation
+Refer to the [documentation guide for comprehensive steps](https://docs.gns3.com/docs/getting-started/installation/linux/)
+
+Rough Steps:
+- Install PPA
+- Install GNS3 packages
+- Install Virtualization platform (VMware or virtualbox).
+- Install GNS3 VM and link to GUI using wizard.
+- Install Docker in GNS3 VM.
+- Create/Import VMs/Docker images to be brought into a network.
 
 ### VM Environments
 
@@ -13,7 +22,7 @@ While GNS3 does support [Virtualbox](https://www.virtualbox.org/), this is as of
 
 **Note:** It is suggested to use the GNS3 VM to run network topologies, however this must be the same version as your local client (major, minor, and patch) - i.e `GNS3 VM v2.2.25` will not work with `GNS3 client v2.2.26`. See the [GNS3 page about upgrading the VM](https://docs.gns3.com/docs/getting-started/installation/upgrade-gns3) if you run into this issue.
 
-### VMware sharp edges
+#### VMware sharp edges
 
 <details>
   <summary>Installing VMWare kernel modules w/ secure boot</summary>
@@ -40,19 +49,40 @@ However, in order to run a conjure station we require an interface capable of li
 
 We are now ready to run a small example GNS3 setup like "[Your First GNS3 Topology](https://docs.gns3.com/docs/getting-started/your-first-gns3-topology/)".
 
-## Conjure Tap Topology
-![Simple Simulation Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.1.png)
-
-Configure the GNS3 Network topology as follows for a simple tap configuration (that doesn't require any knowledge of Cisco IOS).
-### Environment Prep
+### Create / Import VMs / Docker images for topology
 
 #### Linking Docker images
 
-Changes will **NOT** persist whenever the appliance is rebooted
+GNS3 supports docker emulation as an option for running hosts. Docker appliances can be build locally or pulled from a remote repository.
+To add a docker container as a valid appliance go to `Edit->Preferences->Docker->Docker containers` and click on `New`. See the [GNS3 wiki page](https://docs.gns3.com/docs/emulators/docker-support-in-gns3) for more details.
+
+This is useful for running simple prepackaged services like servers, clients, etc.
+
+**Note:** [Changes will **NOT** persist](https://docs.gns3.com/docs/emulators/docker-support-in-gns3#persistence) when a docker appliance is rebooted, unless stored in a mounted volume. 
 
 #### Linking Local Virtual Machines
 
-Unlike linked Docker images, changes will persist across appliance reboots. 
+GNS3 allows local Virtual Machines to be linked from VMware, virtualbox, and qemu. These VMs are controlled by GNS3 through exposed APIs (e.g. VIX for VMware) and can be linked in `Edit-> Preferences->VMware->VMware VMs` by clicking `New`. See the GNS3 [GNS3 wiki page](https://docs.gns3.com/docs/emulators/adding-vmware-vms-to-gns3-topologies) for the full walkthrough.
+
+Unlike linked Docker images, changes will persist across appliance reboots. A local VM like this is ideal for our station as we can configure network interfaces (and drivers) in the GNS3 interface and build / configure the station to persistently come up on boot. 
+
+## Conjure Tap Topology
+
+Configure the GNS3 Network topology as follows for a simple tap configuration (that doesn't require any knowledge of Cisco IOS).
+
+Rough steps:
+- Link an Ubuntu 20.04 VM for the station.
+- Add an extra interface to the station VM with e1000e driver.
+- Instantiate simple topology with two switches, a hub, and a NAT connection.
+- Connect hub to e1000e station VM interface.
+- Configure all non-tap interfaces to acquire addresses with DHCP.
+- Install docker on station VM and follow [Docker station install directions](https://github.com/refraction-networking/conjure/tree/master/docker) from wiki.    
+
+![Simple GNS3 Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.2.png)
+
+### Environment Prep
+
+
 
 #### Instantiating and configuring linked appliances
 
@@ -69,6 +99,7 @@ This is minimal working example - there are lots of resources for practicing wit
 * [IPv6 in GNS3](https://www.adamcouch.co.uk/rip-and-ipv6-gns3-lab/) 
 * [OpenWRT in GNS3](https://forum.openwrt.org/t/how-to-install-and-setup-openwrt-on-gns3-topology/27451) - might allow simulation of local install using OpenWRT as described in the [OpenWRT Envrionment](https://github.com/refraction-networking/conjure/wiki/Environment-Setup) wiki page.
 * [Your First Cisco Topology](https://docs.gns3.com/docs/getting-started/your-first-cisco-topology/)
+* [Generating Cisco IOU license](https://gns3.com/community/featured/how-to-get-an-iou-licence)
 
 ## Configuration
 
@@ -105,3 +136,7 @@ For GNS3 appliances that support ssh (i.e. the ubuntu 20.04 VM that runs the sta
     ii. Copying a public key in to the guest appliance's `.ssh/authorized_hosts` file
 4. ssh to the guest appliance using a proxyjump 
 5. Add an entry to `.ssh/config`
+
+## Full Environment [WIP]
+
+![Simple Simulation Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.1.png)
