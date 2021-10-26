@@ -9,9 +9,9 @@
 
 ## GNS3 Overview & installation
 
-Refer to the [documentation guide for comprehensive steps](https://docs.gns3.com/docs/getting-started/installation/linux/)
+The first steps involve getting GNS3 and an emulation platform installed and configured to recognize each other and work together. This page includes some specific suggestions and fixes for problems that encountered along the way.
 
-Rough Steps:
+Rough Steps (Refer to the [**GNS3 installation guide**](https://docs.gns3.com/docs/getting-started/installation/linux/) for comprehensive steps):
 
 - Install PPA
 - Install GNS3 packages
