@@ -203,3 +203,13 @@ For GNS3 appliances that support ssh (i.e. the ubuntu 20.04 VM that runs the sta
 ## Full Environment [WIP]
 
 ![Simple Simulation Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.1.png)
+
+## Future Directions
+
+To make this environment easier to use / distribute / work with some future changes that would be nice are:
+
+- (Pre-configured) Station VM in QEMU for portability
+- GNS3 project export / import
+- Purpose build Docker images for simulation
+- Mapped / Mounted volumes directly from host for easy development -> deployment.
+- Documentation for deploying Tapdance alonside Conjure in the station VM
