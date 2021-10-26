@@ -147,6 +147,17 @@ The base for our Conjure station will be an `Ubuntu 20.04 server` running in the
 
 The client can be run in a docker environment or a separate linked VM, essentially all that is required is golang. The client appliance(s) should be connected to `Switch2` and configured to acquire an address (i.e. using DHCP).  
 
+A dockerfile has been added to [gotapdance/cli](https://github.com/refraction-networking/gotapdance/tree/master/cli) to build a docker appliance for running the gotapdance `cli`. This can be installed as a GNS3 appliance by following the [GNS3 wiki page for linking local docker images](https://docs.gns3.com/docs/emulators/create-a-docker-container-for-gns3). At a high level:
+
+- ssh into GNS3 VM
+- Pull gotapdance repo
+- Build docker image locally with tag from th gotapdance repository root `docker build -t gotapdance/cli -f cli/cli.dockerfile .`
+- Link to GNS3 gui in `Edit->Preferences->Docker Containers` by adding using `New -> Existing`
+- Default configuration options should be fine.
+- Instantiate the container, connect to a switch, use `right-click -> edit config` to enable DHCP.
+- Run and connect to the container to open a shell for building and running the `cli`.
+
+
 ### Extra GNS3 topology experiments
 
 This is minimal working example - there are lots of resources for practicing with GNS3. Below are a few demos to get started on more complex environments.
