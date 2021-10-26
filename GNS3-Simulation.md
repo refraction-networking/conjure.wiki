@@ -56,6 +56,8 @@ We are now ready to run a small example GNS3 setup like "[Your First GNS3 Topolo
 
 ### Create / Import VMs / Docker images for topology
 
+Clients and servers run in appliances that GNS3 connects with network backbone. 
+
 #### Linking Local Virtual Machines
 
 GNS3 allows local Virtual Machines to be linked from VMware, virtualbox, and qemu. These VMs are controlled by GNS3 through exposed APIs (e.g. VIX for VMware) and can be linked in `Edit-> Preferences->VMware->VMware VMs` by clicking `New`. See the GNS3 [GNS3 wiki page](https://docs.gns3.com/docs/emulators/adding-vmware-vms-to-gns3-topologies) for the full walkthrough.
@@ -94,7 +96,17 @@ Rough steps:
 
 ![Simple GNS3 Topology](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_topo_v0.0.2.png)
 
-### Environment
+### Network
+
+Our network topology consists of an extremely simple linear configuration. NAT, Hub, and Switch appliances should be included in the GNS3 client by default. No appliance extensions need to be configured in order to build this topology.
+
+
+    {NAT} ---- {Switch1} ---- [Hub] ---- {Switch2}
+
+
+The Hub broadcasts all packets over any connected interfaces. In this way we can use it as a duplex network tap by connecting our station and simply listening for broadcast packets routing between `Switch1` and `Switch2`. 
+
+### Station
 
 The base for our Conjure station will be an `Ubuntu 20.04 server` running in the Virtualization platform.
 1. Download an [ubuntu iso image](https://ubuntu.com/download/server).
@@ -112,9 +124,11 @@ The base for our Conjure station will be an `Ubuntu 20.04 server` running in the
 ![Station VM adapter config](https://github.com/refraction-networking/conjure/raw/jmwample/gns3-env/paper/figures/gns3_vm_adapters.png)
 
 5. Connect one interface to a switch and the other to the hub
-6. Configure the interface connected to the switch to acquire an address using DHCP
+6. Configure the interface connected to the switch to acquire an address using DHCP. [See Above](https://github.com/refraction-networking/conjure/wiki/GNS3-Simulation#connecting-to-the-internet).
 
-### Building a Tap topology using a VM and an Ethernet Hub
+### Client
+
+The client can be run in a docker environment or a separate linked VM, essentially all that is required is golang. The client appliance(s) should be connected to `Switch2` and configured to acquire an address (i.e. using DHCP).  
 
 ### Extra GNS3 topology experiments
 
