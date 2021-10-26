@@ -31,18 +31,29 @@ While GNS3 does support [Virtualbox](https://www.virtualbox.org/), we have not y
 <details>
   <summary>Installing VMWare kernel modules w/ secure boot</summary>
 
-  ## Heading
-  1. A numbered
-  2. list
-     * With some
-     * Sub bullets
+  In some environments vmware-player will complain that the `/dev/vmmon` and/or `/dev/vmnet` kernel modules cannot be found.
+  This happens when secure boot is enabled as linux secure boot doesn't allow for unsigned kernel modules.
+  The links below provide steps to sign VMware drivers on Linux host with secure boot enabled,
+  so that VMware Workstation can run VMs successfully.
+
+  * [StackOverflow thread w/ solution](https://stackoverflow.com/questions/53058681/vmware-on-linux-could-not-open-dev-vmmon)
+
+  * [VMWare forum thread with same solution](https://kb.vmware.com/s/article/2146460)
+
 </details>
 
 <details>
-    <summary>Enable Promiscuous capture for VMware interfaces.</summary>
-    By default, VMware is configured such that a guest operating system's virtual network adapter only receives frames that are meant for it. This prevents VMs attached in bridge mode from snooping on host or other machine traffic.
+  <summary>Enable Promiscuous capture for VMware interfaces.</summary>
 
-    However, in order to run a conjure station we require an interface capable of listening in promiscuous mode in order to ingest all tap traffic. To fix this promiscuous mode must be enabled for the virtual network adapter that the tap VM connects to. See [this VMware help article](https://kb.vmware.com/s/article/1004099) for directions.
+  By default, VMware is configured such that a guest operating system's virtual network adapter 
+  only receives frames that are meant for it. This prevents VMs attached in bridge mode from snooping
+  on host or other machine traffic.
+
+  However, in order to run a conjure station we require an interface capable of listening in
+  promiscuous mode in order to ingest all tap traffic. To fix this promiscuous mode must be
+  enabled for the virtual network adapter that the tap VM connects to. See 
+  [this VMware help article](https://kb.vmware.com/s/article/1004099) for directions.
+
 </details>
 
 <details>
