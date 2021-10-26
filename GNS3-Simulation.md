@@ -17,7 +17,7 @@ Rough Steps:
 - Install GNS3 packages
 - Install Virtualization platform (VMware or virtualbox).
 - Install GNS3 VM and link to GUI using wizard.
-- Install Docker in GNS3 VM.
+- ssh into GNS3 VM and install Docker.
 - Create/Import VMs/Docker images to be brought into a network.
 
 ### VM Environments
