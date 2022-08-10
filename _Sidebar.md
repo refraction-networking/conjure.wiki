@@ -8,6 +8,7 @@
 * [Registration](https://github.com/refraction-networking/conjure/wiki/Registration)
   * [Decoy Registrar Handshake](https://github.com/refraction-networking/conjure/wiki/Handshake)
   * [Tagging & Signalling](https://github.com/refraction-networking/conjure/wiki/Registration-Tagging-and-Signaling)
+  * [DNS registration](https://github.com/refraction-networking/conjure/wiki/DNS-registration)
   * [Adding a Registrar](https://github.com/refraction-networking/conjure/wiki/Adding-New-Registration-Sources)
 * [Transports](https://github.com/refraction-networking/conjure/wiki/Transports)
   * [Adding a Transport](https://github.com/refraction-networking/conjure/wiki/Adding-New-Transports)
