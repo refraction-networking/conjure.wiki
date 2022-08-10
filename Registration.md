@@ -10,5 +10,5 @@ This page will outline the registration system, the registrars that are currentl
 
 - TapDance style Registrar
 - API Registrar
-
+- DNS Registrar
 
