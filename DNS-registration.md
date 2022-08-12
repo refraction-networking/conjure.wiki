@@ -23,7 +23,7 @@ The server side simply sends the encrypted message response via the DNS TXT reco
 The registration request is sent in the [same `C2SWrapper` format](https://github.com/refraction-networking/gotapdance/blob/14162bd2967839d5d873645881f4a4761fb7bb48/protobuf/signalling.proto#L262) as the HTTP API registrar. The only difference is that the client must specify their IPv4 address in the [`registration_address` field](https://github.com/refraction-networking/gotapdance/blob/14162bd2967839d5d873645881f4a4761fb7bb48/protobuf/signalling.proto#L268). This is because unlike the HTTP API, there is no way for the DNS registration server to know where the request came from since they could be sent via 3rd party recursive resolves. 
 
 ### Response format
-The response is sent in the `DnsResponse` format.
+The response is sent in the [`DnsResponse` protobuf](https://github.com/refraction-networking/gotapdance/blob/f2831237dc17c0e55476369cb8d83d451f8275a8/protobuf/signalling.proto#L338) format.
 |Field|usage|
 |-----|-----|
 |`DnsResponse.success`|whether the registration request was successful|
@@ -37,4 +37,4 @@ Unlike the HTTP API, the DNS registration server does not include an updated Cli
 To use the DNS registrar on the `cli` client, simply specify the `-registrar dns` or `-registrar bddns` flag for unidirectional and bidirectional registrar respectively.
 
 ### DNS registrar configuration
-The configuration for the DNS registrar is stored via `DnsRegConf` protobuf format and read from `tapdance.Assets().GetDNSRegConf()` when initializing the client. A set of defaults configuration is initialized in `tapdance/assets.go`. These options will be configurable and set via the `ClientConf` file.
+The configuration for the DNS registrar is stored via [`DnsRegConf` protobuf](https://github.com/refraction-networking/gotapdance/blob/f2831237dc17c0e55476369cb8d83d451f8275a8/protobuf/signalling.proto#L91) format and [read from assets](https://github.com/refraction-networking/gotapdance/blob/f2831237dc17c0e55476369cb8d83d451f8275a8/cli/main.go#L150) when initializing the client. A set of defaults configuration is [initialized](https://github.com/refraction-networking/gotapdance/blob/f2831237dc17c0e55476369cb8d83d451f8275a8/tapdance/assets.go#L114). These options will be configurable and set via the `ClientConf` file.
