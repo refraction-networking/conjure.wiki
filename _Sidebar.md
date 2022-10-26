@@ -1,4 +1,5 @@
 * [Home](https://github.com/refraction-networking/conjure/wiki)
+  * [High-level](https://github.com/refraction-networking/conjure/wiki/Mid-level-overview-of-Conjure-registration-connection-flow)
 * [Installation](https://github.com/refraction-networking/conjure/wiki/Installation)
   * [Configuration](https://github.com/refraction-networking/conjure/wiki/Configuration)
   * [PF_Ring](https://github.com/refraction-networking/conjure/wiki/PF_RING)
