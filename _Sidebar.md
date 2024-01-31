@@ -12,6 +12,7 @@
   * [DNS registration](https://github.com/refraction-networking/conjure/wiki/DNS-registration)
   * [Adding a Registrar](https://github.com/refraction-networking/conjure/wiki/Adding-New-Registration-Sources)
   * [Registration flow](https://github.com/refraction-networking/conjure/wiki/Registration-flow)
+  * [Registration Tracker]()
 * [Transports](https://github.com/refraction-networking/conjure/wiki/Transports)
   * [Adding a Transport](https://github.com/refraction-networking/conjure/wiki/Adding-New-Transports)
 * [IPv4 / IPv6](https://github.com/refraction-networking/conjure/wiki/IPv4---IPv6)
