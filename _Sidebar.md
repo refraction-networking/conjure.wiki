@@ -14,6 +14,7 @@
   * [Registration flow](https://github.com/refraction-networking/conjure/wiki/Registration-flow)
   * [Registration Tracker]()
   * [ZMQ pubkey utils](https://github.com/refraction-networking/conjure/wiki/ZMQ-pubkey-stuff#printing-pubkey-for-zmq)
+  * [Updating ClientConf](https://github.com/refraction-networking/conjure/wiki/Editing-ClientConf)
 * [Transports](https://github.com/refraction-networking/conjure/wiki/Transports)
   * [Adding a Transport](https://github.com/refraction-networking/conjure/wiki/Adding-New-Transports)
 * [IPv4 / IPv6](https://github.com/refraction-networking/conjure/wiki/IPv4---IPv6)
