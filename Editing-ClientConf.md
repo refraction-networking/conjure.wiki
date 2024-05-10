@@ -47,7 +47,8 @@ DNS registrar:
 2. Add the ClientConf to the decoy-lists repository (https://github.com/refraction-networking/decoy-lists/tree/master/generations) and update the NOTES file with the relevant change log (e.g. "Added new subnet for ISP X")
 3. Add the phantom_subnet to the decoy-lists repository (https://github.com/refraction-networking/decoy-lists/tree/master/phantom_subnets) Note that the format is based on, but slightly different from the `-subnet-file` provided to the `clientconf` tool originally: it contains the generation number in the hierarchy (e.g. `Networks.1166`)  (TODO: make util that automatically generates phantom_subnet.toml in this format from old phantom_subnet.toml and new ClientConf)
 4. On each station, update the `phantom_subnets.toml` file (pointed to by conjure.conf, typically in /var/lib/conjure). Restart each application to load the new configuration
-5. Update the `ClientConf` and `phantom_subnets.toml` files on each registration server (e.g. in /var/lib/conjure on reg1.refraction.network, reg2.refraction.network). 
-6. Update the `reg_config.toml`'s `bidirectional_api_generation = ` to the latest generation (e.g. the one you just added) on each registration server.
-7. Restart each registration server. *This will start serving the new ClientConf to users*.
-8. Confirm the new ClientConf is being used in Kibana ("Conjure client tunnel count by generation")
+5. Update the `ClientConf` and `phantom_subnets.toml` files on each registration server (e.g. in /var/lib/conjure on reg1.refraction.network, reg2.refraction.network).
+6. Update the `ClientConf` and `phantom_subnets.toml` files on the registrations tracker server (under /var/lib/conjure/)
+7. Update the `reg_config.toml`'s `bidirectional_api_generation = ` to the latest generation (e.g. the one you just added) on each registration server.
+8. Restart each registration server. *This will start serving the new ClientConf to users*.
+9. Confirm the new ClientConf is being used in Kibana ("Conjure client tunnel count by generation")
