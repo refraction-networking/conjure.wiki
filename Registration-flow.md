@@ -2,7 +2,8 @@
 
 Registrations are shared toward the centralized registration servers, and then shared to each station. Communication occurs via ZMQ.
 
-![image](https://github.com/user-attachments/assets/dd133714-0553-48e2-9efe-6b3e4f6ee86c)
+
+![Conjure reg ZMQ drawio](https://github.com/user-attachments/assets/8b21443b-46ca-4039-85f9-2ca2f04a7492)
 
 
 # decoy registrar:
