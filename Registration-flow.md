@@ -1,10 +1,9 @@
-# Overall architecture
+# ZMQ architecture
 
-Registrations are shared toward the centralized registration servers, and then shared to each station. Communication occurs via ZMQ.
+Registrations are shared toward the centralized registration servers, and then shared to each station. Communication occurs via ZMQ. Below is a high-level diagram, illustrating the flow of registrations to each station.
 
 
 ![Conjure reg ZMQ drawio](https://github.com/user-attachments/assets/168e4a51-b9cf-4463-bbf4-19d7d2599420)
-
 
 
 # decoy registrar:
